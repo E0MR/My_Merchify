@@ -129,7 +129,7 @@
 .cart-page {
   color: var(--text-main);
 
-  button::first-of-type {
+  button:first-of-type {
     color: var(--brand-primary);
   }
 

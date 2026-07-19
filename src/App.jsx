@@ -76,7 +76,7 @@ function App() {
   };
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/My_Merchify">
       <MyAlert
         show={!!alertMessage}
         type={alertType}
