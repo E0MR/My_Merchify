@@ -1,0 +1,390 @@
+/* 
+#pages 
+*/
+
+/* Landing */
+.landing-page {
+  margin: 0 auto;
+
+  .merchify {
+    max-height: 10rem;
+    object-fit: cover;
+    background-image: linear-gradient(-135deg, #004b93, #ff6d00);
+    border-radius: 1rem;
+  }
+
+  h1 {
+    color: transparent;
+    -webkit-text-stroke: 0.1rem #004b93;
+    font-weight: 900;
+  }
+
+  p {
+    color: var(--text-muted);
+  }
+
+  .cart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+
+    img {
+      width: 1.5rem;
+    }
+  }
+}
+
+/* Products */
+.products-page {
+  .loading {
+    color: var(--text-muted);
+  }
+
+  h2 {
+    color: var(--brand-primary);
+  }
+
+  [type="search"] {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border-color: var(--bg-border);
+
+    &::placeholder {
+      color: var(--text-muted);
+    }
+  }
+
+  select {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border-color: var(--bg-border);
+    cursor: pointer;
+  }
+
+  .add-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+
+    img {
+      width: 1.5rem;
+    }
+  }
+}
+
+/* Product Details */
+.product-details {
+  p {
+    color: var(--text-muted);
+  }
+
+  .link {
+    color: var(--brand-primary);
+  }
+
+  .img-container {
+    background-color: #f9f9f9;
+    border: 1px solid var(--bg-border);
+    height: 400px;
+
+    img {
+      object-fit: contain;
+      width: 100%;
+    }
+  }
+
+  .product-images {
+    img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      cursor: pointer;
+      opacity: var(--thumbnail-opacity);
+    }
+  }
+
+  .details {
+    color: var(--text-main);
+
+    hr {
+      border-color: var(--bg-border);
+    }
+
+    p {
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    img {
+      width: 25px;
+      margin-left: 5px;
+      filter: brightness(0) invert(1);
+    }
+  }
+}
+
+/* Cart */
+.cart-page {
+  color: var(--text-main);
+
+  button::first-of-type {
+    color: var(--brand-primary);
+  }
+
+  h2 {
+    color: var(--brand-primary);
+  }
+
+  table.align-middle {
+    color: var(--text-main);
+
+    tr {
+      border-color: var(--bg-border);
+    }
+
+    img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+    }
+
+    .fw-semibold {
+      max-width: 150px;
+    }
+
+    [type="number"] {
+      width: 60px;
+    }
+
+    button.text-danger {
+      text-decoration: none;
+      font-weight: 900;
+    }
+  }
+
+  div.rounded {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--bg-border);
+  }
+}
+
+/* Sign In / Up*/
+.sign-page {
+  min-height: 100vh;
+
+  .sign-img {
+    width: 100%;
+    height: 7.5rem;
+    object-fit: cover;
+    max-width: 25rem;
+    background-color: var(--bg-surface);
+  }
+
+  .sign-form {
+    flex-direction: column;
+    max-width: 420px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--bg-border);
+
+    p {
+      color: var(--text-muted);
+    }
+  }
+}
+
+/* Not Found */
+.not-found {
+  min-height: 100vh;
+
+  h1 {
+    font-size: 7.5rem;
+  }
+
+  p {
+    max-width: 450px;
+  }
+}
+
+/* ###################################################################### */
+
+/* 
+#components 
+*/
+
+/* Navbar */
+.navbar {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bg-border);
+  margin-bottom: 2rem;
+
+  .logo {
+    width: 4rem;
+    height: 4rem;
+    object-fit: cover;
+  }
+
+  .mobile-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .navbar-toggler-icon {
+      display: none !important;
+    }
+    .navbar-toggler:focus,
+    .navbar-toggler:active {
+      outline: none !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+  }
+
+  .cart-icon {
+    position: relative;
+    display: inline-block;
+    margin-right: 1rem;
+
+    .cart-img {
+      width: 1.5rem;
+      transition: 0.25s;
+    }
+
+    &:hover .cart-img {
+      transform: scale(1.5);
+      filter: drop-shadow(0 0 5px var(--brand-accent));
+    }
+
+    &.has-items::before,
+    &.has-items::after {
+      content: attr(data-totalitemscount);
+      position: absolute;
+      top: -75%;
+      left: -75%;
+      width: 1.5rem;
+      height: 1.5rem;
+      color: white;
+      font-size: 0.75rem;
+      border-radius: 50%;
+      background-color: #ff0000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.25s;
+    }
+
+    &.has-items::after {
+      content: attr(data-cartitemscount);
+      top: unset;
+      bottom: -75%;
+      transform: scale(0);
+    }
+
+    &:hover::after {
+      transform: scale(1);
+    }
+  }
+
+  .menu,
+  .close-icon {
+    color: var(--text-muted);
+    transition: color 0.2s ease-in-out;
+    cursor: pointer;
+  }
+  .menu:hover {
+    color: var(--brand-primary);
+  }
+  .close-icon:hover {
+    color: #dc3545 !important;
+  }
+
+  .collapced-nav {
+    position: relative;
+    z-index: 99;
+    border-top: 1px solid var(--text-muted);
+
+    .theme {
+      position: relative;
+      scale: 1.2;
+      margin: 0 auto;
+
+      input {
+        margin-left: -2.25em;
+        cursor: pointer;
+      }
+    }
+
+    .user {
+      width: 100%;
+      text-align: center;
+      span {
+        color: var(--brand-accent);
+        font-weight: bold;
+      }
+    }
+
+    .sign {
+      a {
+        text-decoration: none;
+
+        &.custom-link {
+          align-self: center;
+        }
+
+        &.btn-custom-accent {
+          padding: 0.5rem 1rem;
+          border-radius: 2rem;
+        }
+      }
+    }
+
+    .text-danger:hover {
+      color: #ffffff !important;
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .navbar {
+    .fit-content-md {
+      width: fit-content !important;
+    }
+
+    .cart-icon {
+      width: 4rem;
+      margin-right: 0rem;
+
+      &.has-items::before,
+      &.has-items::after {
+        top: -25%;
+        left: 0;
+      }
+
+      &.has-items::after {
+        top: unset;
+        bottom: -25%;
+      }
+    }
+    .user {
+      width: auto;
+      text-align: left !important;
+    }
+
+    .theme {
+      width: auto;
+      margin: 0;
+    }
+    .sign {
+      padding: 0;
+      width: auto;
+    }
+
+    .collapced-nav {
+      border-top: 0px solid var(--text-muted);
+    }
+  }
+}

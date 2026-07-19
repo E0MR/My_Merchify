@@ -1,0 +1,122 @@
+:root,
+[data-bs-theme="light"] {
+  --brand-primary: #004b93;
+  --brand-secondary: #1976d2;
+  --brand-accent: #ff6d00;
+  --brand-accent-hover: #ffa000;
+
+  --bg-main: #f8f9fa;
+  --bg-surface: #ffffff;
+  --bg-border: #e9ecef;
+
+  --text-main: #333333;
+  --text-muted: #6c757d;
+  --text-on-brand: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-main: #121212;
+    --bg-surface: #1e1e1e;
+    --bg-border: #2d2d2d;
+
+    --text-main: #f8f9fa;
+    --text-muted: #a0a0a0;
+    --text-on-brand: #ffffff;
+
+    --brand-primary: #1976d2;
+    --brand-secondary: #004b93;
+  }
+}
+
+[data-bs-theme="dark"] {
+  --bg-main: #121212;
+  --bg-surface: #1e1e1e;
+  --bg-border: #2d2d2d;
+  --text-main: #f8f9fa;
+  --text-muted: #a0a0a0;
+  --brand-primary: #1976d2;
+  --brand-secondary: #004b93;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.custom-link {
+  text-decoration: none;
+  color: var(--brand-primary);
+  font-weight: 600;
+
+  &:hover {
+    color: var(--brand-secondary);
+    text-decoration: underline !important;
+  }
+}
+
+.bg-custom-main {
+  background-color: var(--bg-main);
+}
+.bg-custom-surface {
+  background-color: var(--bg-surface);
+}
+.text-custom-main {
+  color: var(--text-main);
+}
+.text-custom-muted {
+  color: var(--text-muted);
+}
+
+.btn-custom-primary {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-on-brand);
+}
+.btn-custom-accent {
+  background-color: var(--brand-accent);
+  border-color: var(--brand-accent);
+  color: var(--text-on-brand);
+}
+.btn-custom-accent:hover {
+  background-color: var(--brand-accent-hover);
+  border-color: var(--brand-accent-hover);
+}
+
+.form-control {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--bg-border);
+}
+.form-control:focus {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border-color: var(--brand-primary);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text-main);
+}
+
+button:focus,
+a:focus,
+.btn:focus,
+.form-select:focus,
+.form-control:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+button:focus-visible,
+a:focus-visible,
+.btn:focus-visible,
+.form-select:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid #0d6efd !important; /* لون أزرق نحيف وأنيق */
+  outline-offset: 2px;
+}
